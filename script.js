@@ -13,18 +13,12 @@ copyButton?.addEventListener('click', async () => {
     status.textContent = 'Select the citation above to copy it manually.';
   }
 });
-// Preserve links to sections from the original single-page homepage.
-const legacyPages = {
-  '#about': 'about.html',
-  '#education': 'education.html',
-  '#publications': 'publications.html',
-  '#contact': 'contact.html'
-};
-const redirectLegacySection = () => {
+// Preserve the original publications link while Home retains the other sections.
+const redirectLegacyPublications = () => {
   const file = window.location.pathname.split('/').pop();
-  if (file !== '' && file !== 'index.html') return;
-  const destination = legacyPages[window.location.hash];
-  if (destination) window.location.replace(destination);
+  if ((file === '' || file === 'index.html') && window.location.hash === '#publications') {
+    window.location.replace('publications.html');
+  }
 };
-window.addEventListener('hashchange', redirectLegacySection);
-redirectLegacySection();
+window.addEventListener('hashchange', redirectLegacyPublications);
+redirectLegacyPublications();

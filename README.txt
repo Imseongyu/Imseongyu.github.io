@@ -37,11 +37,9 @@ Seongyun Kim — GitHub Pages 홈페이지
 
 3. 내용 수정하기
 ----------------
-index.html: 첫 화면과 프로필 소개
-about.html: 소개와 소속
-education.html: 학력
+index.html: 프로필, 소개와 소속, 학력, 이메일 및 전화번호
 publications.html: 논문과 인용문
-contact.html: 이메일 및 전화번호
+about.html, education.html, contact.html: 기존 주소를 Home의 해당 항목으로 연결
 style.css: 디자인과 반응형 레이아웃. 맨 위 :root에서 기본 색상 수정
 script.js: 인용문 복사, 연도 표시, 예전 섹션 주소를 새 페이지로 연결
 assets/seongyun-kim.jpg: 프로필 사진
@@ -61,8 +59,10 @@ View citation을 열어 수동으로 복사할 수 있도록 안내합니다.
 이메일 및 전화 링크는 방문자의 메일/전화 앱으로 연결됩니다.
 참고자료에 없는 DOI, 논문 PDF, CV 파일은 추가하지 않았습니다.
 로컬 검증은 HTML 구조, 내부 링크, 파일 경로 및 자산 일치를 확인했습니다.
-각 메뉴는 별도의 HTML 페이지로 이동합니다. 현재 메뉴는 aria-current="page"로 표시합니다.
-예전 index.html#about 등의 주소는 JavaScript가 켜져 있으면 새 페이지로 이동합니다.
+메뉴는 Home과 Publications 두 개입니다. 현재 메뉴는 aria-current="page"로 표시합니다.
+Home에 About, Education, Contact가 포함됩니다. 예전 독립 페이지 주소도 해당 항목으로 연결됩니다.
+예전 index.html#publications 주소는 JavaScript가 켜져 있으면 논문 페이지로 이동합니다.
+연구실과 KNU G-LAMP 이름을 클릭하면 각 기관 웹사이트로 이동합니다.
 
 5. 문제가 생기면
 ----------------
