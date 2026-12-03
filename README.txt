@@ -16,7 +16,7 @@ Seongyun Kim — GitHub Pages 홈페이지
    GitHub Free에서는 Public 저장소를 사용하세요.
    Add README를 켜고 Create repository를 선택합니다.
 ③ 저장소의 Code 화면에서 Add file → Upload files를 선택합니다.
-④ 이 폴더 안의 index.html, style.css, script.js, assets 폴더를 업로드합니다.
+④ 이 폴더 안의 모든 .html 파일, style.css, script.js, assets 폴더를 업로드합니다.
    .nojekyll 파일도 함께 업로드하면 됩니다.
    github-pages 폴더 전체나 ZIP 파일 자체를 올리는 것이 아닙니다.
    저장소 최상단에 index.html이 바로 보여야 합니다.
@@ -37,13 +37,17 @@ Seongyun Kim — GitHub Pages 홈페이지
 
 3. 내용 수정하기
 ----------------
-index.html: 영문 소개, 소속, 학력, 논문, 이메일 및 전화번호
+index.html: 첫 화면과 프로필 소개
+about.html: 소개와 소속
+education.html: 학력
+publications.html: 논문과 인용문
+contact.html: 이메일 및 전화번호
 style.css: 디자인과 반응형 레이아웃. 맨 위 :root에서 기본 색상 수정
-script.js: 인용문 복사, 메뉴 강조, 연도 표시
+script.js: 인용문 복사, 연도 표시, 예전 섹션 주소를 새 페이지로 연결
 assets/seongyun-kim.jpg: 프로필 사진
 assets/favicon.svg: 브라우저 탭 아이콘
 
-논문을 추가할 때 index.html의 article class="paper" 구조를 참고하세요.
+논문을 추가할 때 publications.html의 article class="paper" 구조를 참고하세요.
 현재 인용문 복사 버튼은 제공된 한 편의 논문에 연결되어 있습니다.
 GitHub에서 파일을 수정한 뒤 Commit changes를 하면 다시 배포됩니다.
 사진을 교체할 때는 같은 파일명을 유지하거나 HTML의 경로도 함께 바꾸세요.
@@ -57,8 +61,8 @@ View citation을 열어 수동으로 복사할 수 있도록 안내합니다.
 이메일 및 전화 링크는 방문자의 메일/전화 앱으로 연결됩니다.
 참고자료에 없는 DOI, 논문 PDF, CV 파일은 추가하지 않았습니다.
 로컬 검증은 HTML 구조, 내부 링크, 파일 경로 및 자산 일치를 확인했습니다.
-현재 작업 환경에는 브라우저와 Node.js가 없어 실제 렌더링 및 JavaScript
-실행 검증은 하지 못했습니다. GitHub 저장소 업로드/온라인 게시 전 상태입니다.
+각 메뉴는 별도의 HTML 페이지로 이동합니다. 현재 메뉴는 aria-current="page"로 표시합니다.
+예전 index.html#about 등의 주소는 JavaScript가 켜져 있으면 새 페이지로 이동합니다.
 
 5. 문제가 생기면
 ----------------

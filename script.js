@@ -13,31 +13,18 @@ copyButton?.addEventListener('click', async () => {
     status.textContent = 'Select the citation above to copy it manually.';
   }
 });
-{
-  const links = [...document.querySelectorAll('nav a[href^="#"]')];
-  const sections = [...document.querySelectorAll('main section[id]')];
-  const updateNavigation = () => {
-    const position = window.scrollY + 160;
-    let current = sections[0];
-    for (const section of sections) {
-      if (section.offsetTop <= position) current = section;
-    }
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
-      current = sections[sections.length - 1];
-    }
-    for (const link of links) {
-      const active = link.hash === '#' + current.id;
-      link.classList.toggle('active', active);
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  };
-  let scheduled = false;
-  window.addEventListener('scroll', () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(() => { updateNavigation(); scheduled = false; });
-  }, { passive: true });
-  window.addEventListener('resize', updateNavigation);
-  updateNavigation();
-}
+// Preserve links to sections from the original single-page homepage.
+const legacyPages = {
+  '#about': 'about.html',
+  '#education': 'education.html',
+  '#publications': 'publications.html',
+  '#contact': 'contact.html'
+};
+const redirectLegacySection = () => {
+  const file = window.location.pathname.split('/').pop();
+  if (file !== '' && file !== 'index.html') return;
+  const destination = legacyPages[window.location.hash];
+  if (destination) window.location.replace(destination);
+};
+window.addEventListener('hashchange', redirectLegacySection);
+redirectLegacySection();
